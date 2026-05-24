@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <h1 class="title">PASSWORD GENERATOR</h1>
+
+    <div class="container">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+            <form method="POST" action="/generate">
+
+                <!-- LENGTH -->
+                <div class="length-container">
+
+                    <label>Password Length</label>
+
+                    <input
+                            type="range"
+                            min="4"
+                            max="32"
+                            value="{{ length }}"
+                            id="length-slider"
+                            name="length"
+                    >
+
+                    <span id="length-value">{{ length }}</span>
+
+                </div>
+
+                <!-- NUMBERS -->
+                <div class="option">
+
+                    <div>
+                        <h3>Numbers</h3>
+                        <p>Add numbers to password</p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" name="numbers">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+                <!-- SYMBOLS -->
+                <div class="option">
+
+                    <div>
+                        <h3>Special Characters</h3>
+                        <p>Add symbols to password</p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" name="symbols">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+                <!-- UPPERCASE -->
+                <div class="option">
+
+                    <div>
+                        <h3>Uppercase Letters</h3>
+                        <p>Add uppercase letters</p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" name="uppercase">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+                <!-- LOWERCASE -->
+                <div class="option">
+
+                    <div>
+                        <h3>Lowercase Letters</h3>
+                        <p>Add lowercase letters</p>
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" name="lowercase">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+                <!-- GENERATE -->
+                <button class="generate-btn" type="submit">
+                    Generate
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+
+            <div class="password-box">
+
+                <div id="password-output">
+                    {{ password }}
+                </div>
+
+                <button id="copy-btn" type="button">
+    Copy
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STRENGTH -->
+    <div class="strength-box">
+
+        Password Strength:
+        <span id="strength-text">
+            {{ strength }}
+        </span>
+
+    </div>
+
+    <!-- HISTORY -->
+    <div class="history-container">
+
+        <h2>Generated History</h2>
+
+        {% for item in history %}
+
+            <div class="history-item">
+
+                <span>{{ item[0] }}</span>
+
+                <span>{{ item[1] }}</span>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        ваши данные защищены.
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
